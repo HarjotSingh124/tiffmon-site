@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiffmon – Menu</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ① NAVBAR -->
+  <!-- sections/navbar.html -->
+  <nav id="navbar">
+    <div class="nav-left">
+      <a class="logo" href="index.html">
+        <div class="logo-icon">🍛</div>
+        Tiff<span>mon</span><div class="logo-dot"></div>
+      </a>
+      <div class="nav-divider"></div>
+      <button class="nav-location">📍 Noida, Sector 62 ▾</button>
+    </div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html" id="nav-menu">Menu</a></li>
+      <li><a href="index.html#plans-anchor">Plans</a></li>
+      <li><a href="index.html#why-anchor">Why Us</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="nav-btn nav-signin">👤 Sign In</button>
+      <button class="nav-btn nav-cart" onclick="toggleCart()">
+        🛒 Cart <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ② MENU HEADER + CATEGORY TABS + CARDS -->
+  <!-- sections/menu-cards.html -->
+
+  <!-- MENU HEADER BANNER -->
+  <div class="menu-header-bar">
+    <h1>Browse Menu 🍽️</h1>
+    <div class="search-bar">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Search meals, items..." oninput="searchMeals(this.value)" />
+      <button onclick="searchMeals(document.getElementById('searchInput').value)">Search</button>
+    </div>
+  </div>
+
+  <!-- CATEGORY TABS -->
+  <div class="category-bar">
+    <button class="cat-tab active" onclick="filterCat(this,'all')">🍽️ All</button>
+    <button class="cat-tab" onclick="filterCat(this,'combo')">🤝 Combos</button>
+    <button class="cat-tab" onclick="filterCat(this,'main')">🍛 Main</button>
+    <button class="cat-tab" onclick="filterCat(this,'paratha')">🫓 Paratha Combos</button>
+    <button class="cat-tab" onclick="filterCat(this,'sides')">🥗 Sides</button>
+    <button class="cat-tab" onclick="filterCat(this,'dessert')">🍮 Dessert</button>
+  </div>
+
+  <!-- MEAL CARDS GRID -->
+  <div class="menu-content">
+    <div class="section-label">
+      <h2 id="sectionTitle">All Meals</h2>
+      <p id="sectionCount">8 meals available</p>
+    </div>
+
+    <div class="menu-cards-grid" id="menuGrid">
+
+      <div class="mc veg" data-cat="combo" data-name="Mini Meal">
+        <div class="mc-img-wrap">🍛</div>
+        <span class="mc-badge veg">🟢 Veg</span>
+        <div class="mc-name">Mini Meal</div>
+        <div class="mc-rating"><div class="stars-row"><span class="s f">★</span><span class="s f">★</span><span class="s f">★</span><span class="s f">★</span><span class="s f">★</span></div><span class="rating-count">(127)</span></div>
+        <ul class="ing-list"><li><div class="chk">✓</div>4 Roti</li><li><div class="chk">✓</div>1 Sabzi</li><li><div class="chk">✓</div>Plain Rice (small)</li></ul>
+        <button class="view-more-btn" onclick="viewMore(1)">View 2 more →</button>
+        <div class="card-divider"></div>
+        <div class="card-footer"><div class="mc-price">₹99</div><button class="add-cart-btn" onclick="addToCart('Mini Meal','🍛',99)">+ Add to Cart</button></div>
+      </div>
+
+      <div class="mc veg" data-cat="combo" data-name="Regular Meal">
+        <div class="mc-img-wrap">🥘</div>
+        <span class="mc-badge veg">🟢 Veg</span>
+        <div class="mc-name">Regular Meal</div>
+        <div class="mc-rating"><div class="stars-row"><span class="s f">★</span><span class="s f">★</span><span class="s f">★</span><span class="s f">★</span><span class="s f">★</span></div><span class="rating-count">(89)</span></div>
+        <ul class="ing-list"><li><div class="chk">✓</div>4 Roti</li><li><div class="chk">✓</div>2 Sabzi</li><li><div class="chk">✓</div>Dal</li></ul>
+        <button class="view-more-btn" onclick="viewMore(2)">View 2 more →</button>
+        <div class="card-divider"></div>
+        <div class="card-footer"><div class="mc-price">₹139</div><button class="add-cart-btn" onclick="addToCart('Regular Meal','🥘',139)">+ Add to Cart</button></div>
+      </div>
+
+      <div class="mc veg" data-cat="combo" data-name="Deluxe Meal">
+        <div class="mc-img-wrap">🍱</div>
+        <span class="mc-badge veg">🟢 Veg</span>
+        <div class="mc-name">Deluxe Meal</div>
+        <div class="mc-rating"><div class="stars-row"><span class="s f">★</span><span class="s f">★</span><span class="s f">★</span><span class="s f">★</span><span class="s h">★</span></div><span class="rating-count">(156)</span></div>
+        <ul class="ing-list"><li><div class="chk">✓</div>4 Roti</li><li><div class="chk">✓</div>Paneer (or Mushroom)</li><li><div class="chk">✓</div>Mix Veg</li></ul>
+        <button class="view-more-btn" onclick="viewMore(3)">View 4 more →</button>
+        <div class="card-divider"></div>
+        <div class="card-footer"><div class="mc-price">₹179</div><button class="add-cart-btn" onclick="addToCart('Deluxe Meal','🍱',179)">+ Add to Cart</button></div>
+      </div>
+
+      <div class="mc nv" data-cat="main" data-name="Chicken Curry Thali">
+        <div class="mc-img-wrap">🍗</div>
+        <span class="mc-badge nv">🔴 Non-Veg</span>
+        <div class="mc-name">Chicken Curry Thali</div>
+        <div class="mc-rating"><div class="stars-row"><span class="s f">★</span><span class="s f">★</span><span class="s f">★</span><span class="s f">★</span><span class="s f">★</span></div><span class="rating-count">(204)</span></div>
+        <ul class="ing-list"><li><div class="chk">✓</div>2 Roti</li><li><div class="chk">✓</div>Chicken Gravy</li><li><div class="chk">✓</div>Steamed Rice</li></ul>
+        <button class="view-more-btn" onclick="viewMore(4)">View 2 more →</button>
+        <div class="card-divider"></div>
+        <div class="card-footer"><div class="mc-price">₹120</div><button class="add-cart-btn" onclick="addToCart('Chicken Curry Thali','🍗',120)">+ Add to Cart</button></div>
+      </div>
+
+      <div class="mc veg" data-cat="paratha" data-name="Aloo Paratha Combo">
+        <div class="mc-img-wrap">🫓</div>
+        <span class="mc-badge veg">🟢 Veg</span>
+        <div class="mc-name">Aloo Paratha Combo</div>
+        <div class="mc-rating"><div class="stars-row"><span class="s f">★</span><span class="s f">★</span><span class="s f">★</span><span class="s f">★</span><span class="s h">★</span></div><span class="rating-count">(73)</span></div>
+        <ul class="ing-list"><li><div class="chk">✓</div>3 Aloo Parathas</li><li><div class="chk">✓</div>Dahi (Curd)</li><li><div class="chk">✓</div>Butter</li></ul>
+        <button class="view-more-btn" onclick="viewMore(5)">View 1 more →</button>
+        <div class="card-divider"></div>
+        <div class="card-footer"><div class="mc-price">₹85</div><button class="add-cart-btn" onclick="addToCart('Aloo Paratha Combo','🫓',85)">+ Add to Cart</button></div>
+      </div>
+
+      <div class="mc veg" data-cat="main" data-name="Dal Tadka Thali">
+        <div class="mc-img-wrap">🫘</div>
+        <span class="mc-badge veg">🟢 Veg</span>
+        <div class="mc-name">Dal Tadka Thali</div>
+        <div class="mc-rating"><div class="stars-row"><span class="s f">★</span><span class="s f">★</span><span class="s f">★</span><span class="s f">★</span><span class="s f">★</span></div><span class="rating-count">(311)</span></div>
+        <ul class="ing-list"><li><div class="chk">✓</div>Yellow Dal Tadka</li><li><div class="chk">✓</div>Jeera Rice</li><li><div class="chk">✓</div>2 Roti</li></ul>
+        <button class="view-more-btn" onclick="viewMore(6)">View 2 more →</button>
+        <div class="card-divider"></div>
+        <div class="card-footer"><div class="mc-price">₹80</div><button class="add-cart-btn" onclick="addToCart('Dal Tadka Thali','🫘',80)">+ Add to Cart</button></div>
+      </div>
+
+      <div class="mc veg" data-cat="sides" data-name="Masala Chaas">
+        <div class="mc-img-wrap">🥛</div>
+        <span class="mc-badge veg">🟢 Veg</span>
+        <div class="mc-name">Masala Chaas</div>
+        <div class="mc-rating"><div class="stars-row"><span class="s f">★</span><span class="s f">★</span><span class="s f">★</span><span class="s f">★</span><span class="s h">★</span></div><span class="rating-count">(48)</span></div>
+        <ul class="ing-list"><li><div class="chk">✓</div>Buttermilk</li><li><div class="chk">✓</div>Cumin & Spices</li><li><div class="chk">✓</div>Fresh Coriander</li></ul>
+        <button class="view-more-btn" onclick="viewMore(7)">View 1 more →</button>
+        <div class="card-divider"></div>
+        <div class="card-footer"><div class="mc-price">₹25</div><button class="add-cart-btn" onclick="addToCart('Masala Chaas','🥛',25)">+ Add to Cart</button></div>
+      </div>
+
+      <div class="mc veg" data-cat="dessert" data-name="Gulab Jamun">
+        <div class="mc-img-wrap">🍮</div>
+        <span class="mc-badge sp">⭐ Special</span>
+        <div class="mc-name">Gulab Jamun (2 pcs)</div>
+        <div class="mc-rating"><div class="stars-row"><span class="s f">★</span><span class="s f">★</span><span class="s f">★</span><span class="s f">★</span><span class="s f">★</span></div><span class="rating-count">(92)</span></div>
+        <ul class="ing-list"><li><div class="chk">✓</div>Soft Gulab Jamun</li><li><div class="chk">✓</div>Rose Sugar Syrup</li><li><div class="chk">✓</div>Pistachio Garnish</li></ul>
+        <button class="view-more-btn" onclick="viewMore(8)">View 1 more →</button>
+        <div class="card-divider"></div>
+        <div class="card-footer"><div class="mc-price">₹35</div><button class="add-cart-btn" onclick="addToCart('Gulab Jamun','🍮',35)">+ Add to Cart</button></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ③ CART + MODAL + TOAST -->
+  <!-- sections/cart-modal-toast.html -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-head"><h3>🛒 Your Cart</h3><button class="cart-close" onclick="toggleCart()">✕</button></div>
+    <div class="cart-body" id="cartBody"><div class="cart-empty"><div class="empty-icon">🛒</div><p>Your cart is empty.<br>Add some delicious meals!</p></div></div>
+    <div class="cart-foot" id="cartFoot" style="display:none">
+      <div class="cart-total"><span>Total Amount</span><span id="cartTotal">₹0</span></div>
+      <button class="checkout-btn" onclick="showToast('🎉 Order placed successfully!')">Proceed to Checkout →</button>
+    </div>
+  </div>
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal">
+      <div class="modal-head"><h3 id="modalTitle">Full Ingredients</h3><button class="modal-close" onclick="document.getElementById('modalOverlay').classList.remove('open')">✕</button></div>
+      <ul class="modal-items" id="modalItems"></ul>
+    </div>
+  </div>
+  <div class="toast" id="toast">✅ <span id="toastMsg">Done!</span></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

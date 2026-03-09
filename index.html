@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiffmon – Home Cooked Tiffin Delivered</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ① NAVBAR -->
+  <!-- sections/navbar.html -->
+  <nav id="navbar">
+    <div class="nav-left">
+      <a class="logo" href="index.html">
+        <div class="logo-icon">🍛</div>
+        Tiff<span>mon</span><div class="logo-dot"></div>
+      </a>
+      <div class="nav-divider"></div>
+      <button class="nav-location">📍 Noida, Sector 62 ▾</button>
+    </div>
+    <ul>
+      <li><a href="index.html" id="nav-home">Home</a></li>
+      <li><a href="menu.html" id="nav-menu">Menu</a></li>
+      <li><a href="#plans-anchor">Plans</a></li>
+      <li><a href="#why-anchor">Why Us</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="nav-btn nav-signin">👤 Sign In</button>
+      <button class="nav-btn nav-cart" onclick="toggleCart()">
+        🛒 Cart <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ② HERO -->
+  <!-- sections/hero.html -->
+  <section class="hero">
+    <div class="hero-leaf">🍃</div>
+    <div class="hero-leaf">🌿</div>
+    <div class="hero-content">
+      <div class="hero-badge"><div class="pulse"></div>🍛 Fresh Daily · Delivered Hot</div>
+      <h1>Taste of<br><em>Home-Style</em><br>Tiffins Daily</h1>
+      <p>Wholesome, freshly cooked meals prepared with care and love — just like home. Zero preservatives, zero compromise. Subscribe and never skip a good meal again.</p>
+      <div class="hero-actions">
+        <a href="menu.html" class="btn-primary">🍱 Explore Menu</a>
+        <a href="#plans-anchor" class="btn-secondary">View Plans →</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">5,000+</span><span class="stat-label">Happy Customers</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">50+</span><span class="stat-label">Meal Options</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">4.9★</span><span class="stat-label">Avg. Rating</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-blob">🍱</div>
+      <div class="floating-card fc1"><div class="fc-dot" style="background:#4dc984"></div>100% Homestyle</div>
+      <div class="floating-card fc2"><div class="fc-dot" style="background:#ffc107"></div>⚡ 30-min Delivery</div>
+      <div class="floating-card fc3"><div class="fc-dot" style="background:#e53935"></div>❤️ No Preservatives</div>
+    </div>
+  </section>
+
+  <!-- ③ TRUST BAR -->
+  <!-- sections/trust-bar.html -->
+  <div class="trust-bar">
+    <div class="trust-item">🏠 Home Cooked</div><span class="trust-sep">·</span>
+    <div class="trust-item">🌱 No Preservatives</div><span class="trust-sep">·</span>
+    <div class="trust-item">⏱️ On-Time Delivery</div><span class="trust-sep">·</span>
+    <div class="trust-item">💳 Easy Subscriptions</div><span class="trust-sep">·</span>
+    <div class="trust-item">🌿 Fresh Ingredients Daily</div>
+  </div>
+
+  <!-- ④ HOW IT WORKS -->
+  <!-- sections/how-it-works.html -->
+  <section class="how-section">
+    <div class="section-tag">Simple Process</div>
+    <h2 class="section-title">Order in 4 Easy Steps</h2>
+    <p class="section-sub">Getting your daily tiffin is simpler than cooking. From selection to your doorstep in minutes.</p>
+    <div class="steps-grid">
+      <div class="step-card"><span class="step-num">01</span><div class="step-icon-wrap">📋</div><h3>Choose Your Plan</h3><p>Pick from daily, weekly, or monthly subscription plans perfectly suited to your lifestyle and appetite.</p></div>
+      <div class="step-card"><span class="step-num">02</span><div class="step-icon-wrap">🧑‍🍳</div><h3>We Cook Fresh</h3><p>Our home chefs prepare your meals fresh every morning using seasonal, quality ingredients — no shortcuts.</p></div>
+      <div class="step-card"><span class="step-num">03</span><div class="step-icon-wrap">🛵</div><h3>Delivered Hot</h3><p>Your tiffin arrives at your doorstep warm and on time. Tracked from kitchen to your door, every time.</p></div>
+      <div class="step-card"><span class="step-num">04</span><div class="step-icon-wrap">😋</div><h3>Enjoy & Repeat</h3><p>Savour the taste of home. Reorder with a single tap or let your subscription handle it automatically.</p></div>
+    </div>
+  </section>
+
+  <!-- ⑤ PLANS -->
+  <!-- sections/plans.html -->
+  <section class="plans-section" id="plans-anchor">
+    <div class="section-tag">Subscription Plans</div>
+    <h2 class="section-title">Save More, Eat Better</h2>
+    <p class="section-sub">Choose a plan that fits your life. Fresh tiffin delivered daily — no cooking, no stress, no compromise.</p>
+    <div class="plans-grid">
+      <div class="plan-card">
+        <div class="plan-icon">🥦</div><h3>Weekly Veg</h3><p class="plan-desc">7 days of wholesome vegetarian meals</p>
+        <ul class="plan-features"><li>7 fresh tiffins</li><li>Veg-only menu</li><li>Free delivery</li><li>Pause anytime</li></ul>
+        <div class="plan-price-row"><div><div class="plan-price">₹499</div><div class="plan-period">per week</div></div><button class="plan-btn" onclick="showToast('🎉 Weekly Veg subscribed!')">Subscribe</button></div>
+      </div>
+      <div class="plan-card featured">
+        <div class="plan-popular">POPULAR</div>
+        <div class="plan-icon">🍗</div><h3>Weekly Non-Veg</h3><p class="plan-desc">7 days with rich non-veg options</p>
+        <ul class="plan-features"><li>7 fresh tiffins</li><li>Mix veg + non-veg</li><li>Free delivery</li><li>Pause anytime</li></ul>
+        <div class="plan-price-row"><div><div class="plan-price">₹649</div><div class="plan-period">per week</div></div><button class="plan-btn" onclick="showToast('🎉 Weekly Non-Veg subscribed!')">Subscribe</button></div>
+      </div>
+      <div class="plan-card">
+        <div class="plan-icon">🌿</div><h3>Monthly Veg</h3><p class="plan-desc">30 days of home-cooked veg meals</p>
+        <ul class="plan-features"><li>30 fresh tiffins</li><li>Veg-only menu</li><li>Free delivery</li><li>10% savings</li></ul>
+        <div class="plan-price-row"><div><div class="plan-price">₹1,799</div><div class="plan-period">per month</div></div><button class="plan-btn" onclick="showToast('🎉 Monthly Veg subscribed!')">Subscribe</button></div>
+      </div>
+      <div class="plan-card featured">
+        <div class="plan-popular">BEST VALUE</div>
+        <div class="plan-icon">🏆</div><h3>Monthly Non-Veg</h3><p class="plan-desc">30 days of premium mixed tiffins</p>
+        <ul class="plan-features"><li>30 fresh tiffins</li><li>Premium non-veg options</li><li>Priority delivery</li><li>15% savings</li></ul>
+        <div class="plan-price-row"><div><div class="plan-price">₹2,399</div><div class="plan-period">per month</div></div><button class="plan-btn" onclick="showToast('🎉 Monthly Non-Veg subscribed!')">Subscribe</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑥ WHY US -->
+  <!-- sections/why-us.html -->
+  <section class="why-section" id="why-anchor">
+    <div class="section-tag">Our Promise</div>
+    <h2 class="section-title">Why Choose Tiffmon?</h2>
+    <div class="why-grid">
+      <div class="why-features">
+        <div class="why-item"><div class="why-icon">🏠</div><div><h4>Real Home Cooking</h4><p>Every meal is prepared by experienced home chefs — no factory kitchens, just genuine love and authentic regional recipes passed down through generations.</p></div></div>
+        <div class="why-item"><div class="why-icon">🌱</div><div><h4>Fresh & Natural Ingredients</h4><p>We source seasonal vegetables and spices every single morning. Zero preservatives, zero artificial flavours — always 100% natural.</p></div></div>
+        <div class="why-item"><div class="why-icon">⏱️</div><div><h4>On-Time, Every Time</h4><p>Punctual delivery is our core commitment. We track every tiffin from kitchen to your door to ensure it arrives hot and exactly on schedule.</p></div></div>
+        <div class="why-item"><div class="why-icon">💸</div><div><h4>Genuinely Affordable</h4><p>Great food shouldn't cost a fortune. Our subscription plans offer maximum value with transparent pricing — no hidden fees, ever.</p></div></div>
+      </div>
+      <div class="why-visual">
+        <div class="why-main-card"><span class="big-emoji">👩‍🍳</span><h3>Cooked with Love</h3><p>Our home chefs bring decades of kitchen wisdom to every tiffin. Taste the warmth that only real home cooking can offer.</p></div>
+        <div class="why-floating wf1">🌿 100% Natural</div>
+        <div class="why-floating wf2">❤️ Made with Care</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑦ TESTIMONIALS -->
+  <!-- sections/testimonials.html -->
+  <section class="testimonials">
+    <div class="section-tag">Reviews</div>
+    <h2 class="section-title">What Our Customers Love</h2>
+    <p class="section-sub">Thousands of happy customers trust Tiffmon for their daily meals. Here's what they say.</p>
+    <div class="testi-grid">
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-text">"Finally found a tiffin service that actually tastes like my mom's cooking. The dal tadka is absolutely incredible. Can't imagine my workdays without Tiffmon now!"</p><div class="testi-author"><div class="avatar">👩</div><div><div class="author-name">Priya Sharma</div><div class="author-loc">📍 Noida, UP</div></div></div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-text">"As a working professional, Tiffmon has been an absolute lifesaver. Affordable, healthy, and consistently delicious. Delivery is always on time too — highly recommend!"</p><div class="testi-author"><div class="avatar">👨</div><div><div class="author-name">Rahul Verma</div><div class="author-loc">📍 Ghaziabad, UP</div></div></div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-text">"The variety keeps things exciting and the food is always fresh. I've been subscribing for 6 months and quality has never once dropped. Truly impressive!"</p><div class="testi-author"><div class="avatar">👩</div><div><div class="author-name">Sneha Joshi</div><div class="author-loc">📍 Sector 62, Noida</div></div></div></div>
+    </div>
+  </section>
+
+  <!-- ⑧ CTA -->
+  <!-- sections/cta.html -->
+  <section class="cta-section">
+    <div class="section-tag">Get Started Today</div>
+    <h2 class="section-title">Ready for Your First Tiffin?</h2>
+    <p class="section-sub">Join thousands of happy customers who've made Tiffmon their daily meal companion. First tiffin on us!</p>
+    <div class="cta-actions">
+      <a href="menu.html" class="btn-primary" style="font-size:1.05rem;padding:1rem 2.5rem;">🍱 Order Your First Tiffin</a>
+      <a href="#plans-anchor" class="btn-outline-white">View Plans →</a>
+    </div>
+  </section>
+
+  <!-- ⑨ FOOTER -->
+  <!-- sections/footer.html -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="footer-logo">Tiff<span>mon</span></span>
+        <p>Bringing the warmth of home-cooked meals to your doorstep, every single day. Fresh, healthy, and made with love.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn">📸</a><a href="#" class="social-btn">👍</a>
+          <a href="#" class="social-btn">🐦</a><a href="#" class="social-btn">💬</a>
+        </div>
+      </div>
+      <div><h5>Quick Links</h5><ul><li><a href="#">About Us</a></li><li><a href="menu.html">Menu</a></li><li><a href="#plans-anchor">Pricing</a></li><li><a href="#">Blog</a></li></ul></div>
+      <div><h5>Support</h5><ul><li><a href="#">Contact Us</a></li><li><a href="#">FAQs</a></li><li><a href="#">Track Order</a></li><li><a href="#">Refund Policy</a></li></ul></div>
+      <div><h5>Contact</h5><ul><li><a href="#">📞 +91 98765 43210</a></li><li><a href="#">✉️ hello@tiffmon.in</a></li><li><a href="#">📍 Noida, Uttar Pradesh</a></li><li><a href="#">⏰ 7am – 10pm Daily</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Tiffmon. All rights reserved.</span>
+      <span>Made with 💚 for home food lovers</span>
+      <span><a href="#">Privacy</a> · <a href="#">Terms</a></span>
+    </div>
+  </footer>
+
+  <!-- ⑩ CART + MODAL + TOAST -->
+  <!-- sections/cart-modal-toast.html -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-head"><h3>🛒 Your Cart</h3><button class="cart-close" onclick="toggleCart()">✕</button></div>
+    <div class="cart-body" id="cartBody"><div class="cart-empty"><div class="empty-icon">🛒</div><p>Your cart is empty.<br>Add some delicious meals!</p></div></div>
+    <div class="cart-foot" id="cartFoot" style="display:none">
+      <div class="cart-total"><span>Total Amount</span><span id="cartTotal">₹0</span></div>
+      <button class="checkout-btn" onclick="showToast('🎉 Order placed successfully!')">Proceed to Checkout →</button>
+    </div>
+  </div>
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal">
+      <div class="modal-head"><h3 id="modalTitle">Full Ingredients</h3><button class="modal-close" onclick="document.getElementById('modalOverlay').classList.remove('open')">✕</button></div>
+      <ul class="modal-items" id="modalItems"></ul>
+    </div>
+  </div>
+  <div class="toast" id="toast">✅ <span id="toastMsg">Done!</span></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
